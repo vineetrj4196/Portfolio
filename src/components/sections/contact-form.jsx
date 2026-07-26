@@ -4,15 +4,9 @@ import { AlertCircle, CheckCircle2, Send } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { validateField } from "@/lib/validation";
 
-// NOTE: This form has no backend wired up. Submission is simulated so the UX
-// is complete out of the box. To go live, point SUBMIT_ENDPOINT at your API,
-// or a service such as Formspree / EmailJS / Netlify Forms, and replace the
-// fakeSubmit() call below with a real fetch() request.
-const SUBMIT_ENDPOINT = "";
-
-function fakeSubmit(payload) {
-  return new Promise((resolve) => setTimeout(() => resolve({ ok: true, payload }), 1200));
-}
+// Sends to src/app/api/contact/route.js, which emails the submission via
+// Resend. Requires RESEND_API_KEY in .env.local — see README.md.
+const SUBMIT_ENDPOINT = "/api/contact";
 
 const FIELDS = ["name", "email", "subject", "message"];
 
@@ -74,15 +68,14 @@ export function ContactForm() {
 
     setIsSubmitting(true);
     try {
-      const result = SUBMIT_ENDPOINT
-        ? await fetch(SUBMIT_ENDPOINT, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify(values),
-          }).then((res) => ({ ok: res.ok }))
-        : await fakeSubmit(values);
+      const res = await fetch(SUBMIT_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(values),
+      });
+      const result = await res.json().catch(() => ({}));
 
-      if (!result.ok) throw new Error("Request failed");
+      if (!res.ok || !result.ok) throw new Error(result.error || "Request failed");
 
       setStatus({ type: "success", text: "Thanks for reaching out — I'll get back to you soon." });
       setValues({ name: "", email: "", subject: "", message: "" });
@@ -193,10 +186,6 @@ export function ContactForm() {
           {status.text}
         </p>
       )}
-
-      <p className="text-center text-xs text-slate-500 dark:text-slate-400">
-        This form has no backend wired up yet — see the comment at the top of components/sections/contact-form.jsx to connect one.
-      </p>
     </form>
   );
 }

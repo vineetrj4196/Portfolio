@@ -60,7 +60,24 @@ Every real detail from the original site (name, skills, email, social links, wor
 | Testimonials | `testimonials` in `site-data.ts` | Real quotes and names, or delete the `<Testimonials />` section |
 | Projects | `projects` in `site-data.ts` | Real titles, descriptions, tags, screenshots (`public/assets/images/projects/`), live/GitHub links |
 | Resume | `public/assets/resume/Vineet_RJ_Resume.pdf` | Auto-generated placeholder — swap in your finished resume PDF |
-| Contact form backend | `SUBMIT_ENDPOINT` in `src/components/sections/contact-form.tsx` | Currently simulated client-side — point at Formspree/EmailJS/your API |
+| Contact form backend | `EMAIL_USER` / `EMAIL_PASS` in `.env.local` | Wired to `src/app/api/contact/route.js` via Gmail SMTP (Nodemailer) — see below |
+
+## Contact Form Email Setup
+
+The contact form (`src/components/sections/contact-form.jsx`) posts to `src/app/api/contact/route.js`, which sends the message from `vrj4196@gmail.com` to itself via Gmail's SMTP server (using [Nodemailer](https://nodemailer.com)). `EMAIL_PASS` must be a **Gmail App Password**, not your normal login password — Google blocks plain-password SMTP login.
+
+1. Turn on 2-Step Verification on the Google account, if not already on: [myaccount.google.com/security](https://myaccount.google.com/security).
+2. Generate an App Password: [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords) → app name e.g. "Portfolio Contact Form" → Google shows a 16-character code (e.g. `abcd efgh ijkl mnop`).
+3. Fill in `.env.local` at the repo root:
+   ```
+   EMAIL_USER=vrj4196@gmail.com
+   EMAIL_PASS=abcdefghijklmnop
+   ```
+   (paste the 16 characters with no spaces)
+4. Restart `npm run dev` after adding/changing the values (env vars are read at server start).
+5. `.env.local` is gitignored — never commit it. When deploying (e.g. Vercel), add `EMAIL_USER` and `EMAIL_PASS` as environment variables in the hosting dashboard instead.
+
+App Passwords can be revoked any time from the same Google Account page without affecting the main password.
 
 ## Design System
 
