@@ -33,7 +33,7 @@ export default function ContactPage() {
       <section className="pb-16 pt-6 md:pb-24">
         <div className="mx-auto max-w-6xl px-5">
           <Reveal className="mx-auto mb-10 max-w-xl text-center">
-            <p className="mb-4 inline-flex rounded-full bg-gradient-brand-soft px-4 py-2 text-xs font-semibold uppercase tracking-wide text-primary">
+            <p className="eyebrow">
               Contact
             </p>
             <h1 className="mb-3 text-3xl font-semibold sm:text-4xl">Let&apos;s Build Something Together</h1>

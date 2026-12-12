@@ -31,7 +31,7 @@ export function About({ variant = "preview" }) {
       <div className="mx-auto max-w-6xl px-5">
         {!isFull && (
           <Reveal className="mx-auto mb-14 max-w-xl text-center">
-            <p className="mb-4 inline-flex rounded-full bg-gradient-brand-soft px-4 py-2 text-xs font-semibold uppercase tracking-wide text-primary">
+            <p className="eyebrow">
               About Me
             </p>
             <h2 className="mb-3 text-3xl font-semibold sm:text-4xl">Get to Know Me</h2>
@@ -60,7 +60,7 @@ export function About({ variant = "preview" }) {
 
           <Reveal direction="right">
             {isFull && (
-              <p className="mb-4 inline-flex rounded-full bg-gradient-brand-soft px-4 py-2 text-xs font-semibold uppercase tracking-wide text-primary">
+              <p className="eyebrow">
                 About Me
               </p>
             )}

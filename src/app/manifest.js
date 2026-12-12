@@ -9,7 +9,7 @@ export default function manifest() {
     scope: "/",
     display: "standalone",
     background_color: "#f8fafc",
-    theme_color: "#2563eb",
+    theme_color: "#0f766e",
     lang: "en",
     icons: [
       { src: "/assets/icons/android-chrome-192x192.png", sizes: "192x192", type: "image/png" },

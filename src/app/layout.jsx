@@ -1,5 +1,6 @@
-import { Poppins } from "next/font/google";
+import { Poppins, Space_Grotesk } from "next/font/google";
 import { BackToTop } from "@/components/back-to-top";
+import { CardSpotlight } from "@/components/effects/card-spotlight";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { Loader } from "@/components/loader";
@@ -12,6 +13,12 @@ const poppins = Poppins({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-poppins",
+  display: "swap",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
   display: "swap",
 });
 
@@ -55,7 +62,7 @@ export const viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#2563eb",
+  themeColor: "#0f766e",
 };
 
 const personJsonLd = {
@@ -79,7 +86,7 @@ const websiteJsonLd = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning className={poppins.variable}>
+    <html lang="en" suppressHydrationWarning className={`${poppins.variable} ${spaceGrotesk.variable}`}>
       <head>
         {/* Theme init — the one deliberate inline script in this project. It must run
             before first paint to set the `dark` class and avoid a flash of the wrong
@@ -99,8 +106,10 @@ export default function RootLayout({ children }) {
         <ThemeProvider>
           <Loader />
           <ScrollProgressBar />
+          <CardSpotlight />
           <Header />
-          <main id="main-content">{children}</main>
+          {/* overflow-x-clip: reveal animations start off to the side and must not add a sideways scroll. */}
+          <main id="main-content" className="overflow-x-clip">{children}</main>
           <Footer />
           <BackToTop />
         </ThemeProvider>

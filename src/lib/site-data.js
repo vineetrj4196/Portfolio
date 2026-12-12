@@ -4,9 +4,8 @@ export const siteConfig = {
   email: "vrj4196@gmail.com",
   phone: "+91 7829104196",
   location: "Bengaluru, Karnataka, India",
-  // TODO: replace with your real deployed domain before going live (used for
-  // canonical URLs, Open Graph tags, sitemap.xml and JSON-LD).
-  url: "https://your-domain.com",
+  // Used for canonical URLs, Open Graph tags, sitemap.xml and JSON-LD.
+  url: "https://portfolio-one-tau-y2p86g6vdf.vercel.app",
   description:
     "Portfolio of Vineet R J, a Frontend Developer with 1.7+ years of experience building enterprise-grade SaaS platforms, HRMS systems and admin dashboards with React.js, Next.js, Redux and Tailwind CSS.",
   social: {

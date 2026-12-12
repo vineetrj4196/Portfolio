@@ -8,7 +8,7 @@ export function ProjectsPreview() {
     <section id="work" className="bg-white py-16 dark:bg-[#0f172a] md:py-24">
       <div className="mx-auto max-w-6xl px-5">
         <Reveal className="mx-auto mb-14 max-w-xl text-center">
-          <p className="mb-4 inline-flex rounded-full bg-gradient-brand-soft px-4 py-2 text-xs font-semibold uppercase tracking-wide text-primary">
+          <p className="eyebrow">
             Portfolio
           </p>
           <h2 className="mb-3 text-3xl font-semibold sm:text-4xl">Featured Projects</h2>
@@ -18,8 +18,8 @@ export function ProjectsPreview() {
         </Reveal>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.slice(0, 3).map((project) => (
-            <Reveal key={project.slug}>
+          {projects.slice(0, 3).map((project, i) => (
+            <Reveal key={project.slug} direction="scale" delay={i * 120}>
               <ProjectCard project={project} />
             </Reveal>
           ))}

@@ -42,7 +42,7 @@ export function ThemeProvider({ children }) {
   function applyTheme(next) {
     document.documentElement.classList.toggle("dark", next === "dark");
     const meta = document.querySelector('meta[name="theme-color"]');
-    meta?.setAttribute("content", next === "dark" ? "#0a0f1e" : "#2563eb");
+    meta?.setAttribute("content", next === "dark" ? "#0a0f1e" : "#0f766e");
     setTheme(next);
   }
 

@@ -25,7 +25,7 @@ export function Skills() {
     <section id="skills" className="bg-slate-100 py-16 dark:bg-[#0a0f1e] md:py-24">
       <div className="mx-auto max-w-6xl px-5">
         <Reveal className="mx-auto mb-14 max-w-xl text-center">
-          <p className="mb-4 inline-flex rounded-full bg-gradient-brand-soft px-4 py-2 text-xs font-semibold uppercase tracking-wide text-primary">
+          <p className="eyebrow">
             Skills
           </p>
           <h2 className="mb-3 text-3xl font-semibold sm:text-4xl">Professional Skills</h2>
@@ -35,8 +35,8 @@ export function Skills() {
         </Reveal>
 
         <div className="grid gap-5 md:grid-cols-2">
-          {skills.map((skill) => (
-            <Reveal key={skill.name}>
+          {skills.map((skill, i) => (
+            <Reveal key={skill.name} delay={(i % 2) * 120}>
               <SkillBar name={skill.name} icon={ICONS[skill.icon]} percent={skill.percent} />
             </Reveal>
           ))}
@@ -54,7 +54,7 @@ export function Skills() {
         </Reveal>
 
         <Reveal className="mx-auto mt-14 max-w-xl text-center">
-          <p className="mb-4 inline-flex rounded-full bg-gradient-brand-soft px-4 py-2 text-xs font-semibold uppercase tracking-wide text-primary">
+          <p className="eyebrow">
             Currently Learning
           </p>
           <p className="mb-5 text-slate-500 dark:text-slate-400">
@@ -85,10 +85,10 @@ function SkillBar({ name, icon: Icon, percent }) {
   const value = useCounter(percent, inView, 1200);
 
   return (
-    <div ref={ref} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+    <div ref={ref} className="card-glow rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
       <div className="mb-3 flex items-center justify-between text-sm font-semibold">
         <span className="inline-flex items-center gap-2">
-          <Icon className="h-5 w-5 text-primary" aria-hidden="true" />
+          <Icon className="icon-pop h-5 w-5 text-primary" aria-hidden="true" />
           {name}
         </span>
         <span className="tabular-nums text-primary">{value}%</span>
@@ -108,7 +108,7 @@ export function SkillsRecap() {
     <section className="bg-slate-100 py-16 dark:bg-[#0a0f1e] md:py-24">
       <div className="mx-auto max-w-6xl px-5">
         <Reveal className="mx-auto mb-10 max-w-xl text-center">
-          <p className="mb-4 inline-flex rounded-full bg-gradient-brand-soft px-4 py-2 text-xs font-semibold uppercase tracking-wide text-primary">
+          <p className="eyebrow">
             Skills
           </p>
           <h2 className="text-3xl font-semibold sm:text-4xl">Core Toolkit</h2>

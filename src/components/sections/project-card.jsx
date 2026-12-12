@@ -22,7 +22,7 @@ export function ProjectCard({ project, onView }) {
   );
 
   return (
-    <article className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1.5 hover:border-primary/25 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900">
+    <article className="card-glow group h-full rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
       {isInteractive ? (
         <button type="button" onClick={() => onView(project)} aria-label={`View details for ${project.title}`} className="block w-full text-left">
           {media}

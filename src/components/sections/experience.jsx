@@ -1,3 +1,4 @@
+import { TimelineProgress } from "@/components/effects/timeline-progress";
 import { Reveal } from "@/components/reveal";
 import { education, experience } from "@/lib/site-data";
 
@@ -8,7 +9,7 @@ export function Experience({ includeEducation = false }) {
     <section id="experience" className="bg-white py-16 dark:bg-[#0f172a] md:py-24">
       <div className="mx-auto max-w-6xl px-5">
         <Reveal className="mx-auto mb-14 max-w-xl text-center">
-          <p className="mb-4 inline-flex rounded-full bg-gradient-brand-soft px-4 py-2 text-xs font-semibold uppercase tracking-wide text-primary">
+          <p className="eyebrow">
             Experience
           </p>
           <h2 className="mb-3 text-3xl font-semibold sm:text-4xl">{includeEducation ? "Where I've Worked" : "My Journey"}</h2>
@@ -18,6 +19,7 @@ export function Experience({ includeEducation = false }) {
         </Reveal>
 
         <div className="relative mx-auto max-w-3xl border-l-2 border-slate-200 pl-8 dark:border-slate-800">
+          <TimelineProgress />
           {items.map((item, i) => (
             <Reveal key={item.role + i} className={i === items.length - 1 ? "relative" : "relative pb-12"}>
               <TimelineItem item={item} />
@@ -31,8 +33,8 @@ export function Experience({ includeEducation = false }) {
 
 function TimelineItem({ item }) {
   return (
-    <div className="relative">
-      <span className="absolute -left-[calc(2rem+7px)] top-1 h-3.5 w-3.5 rounded-full bg-gradient-brand ring-4 ring-white dark:ring-[#0f172a]" />
+    <div className="relative rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <span className="timeline-dot absolute -left-[calc(2rem+8px)] top-7 h-3.5 w-3.5 rounded-full bg-gradient-brand" />
       <span className="mb-3 inline-block rounded-full bg-gradient-brand-soft px-3.5 py-1.5 text-xs font-semibold text-primary">
         {item.date}
       </span>

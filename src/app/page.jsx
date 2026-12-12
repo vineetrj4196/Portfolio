@@ -7,11 +7,13 @@ import { ProjectsPreview } from "@/components/sections/projects-preview";
 import { ResumeCta } from "@/components/sections/resume-cta";
 import { Services } from "@/components/sections/services";
 import { Skills } from "@/components/sections/skills";
+import { TechMarquee } from "@/components/sections/tech-marquee";
 
 export default function HomePage() {
   return (
     <>
       <Hero />
+      <TechMarquee />
       <About variant="preview" />
       <Skills />
       <Experience />

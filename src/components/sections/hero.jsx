@@ -3,6 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CodeXml } from "lucide-react";
+import { CodeCard } from "@/components/effects/code-card";
+import { ParticleField } from "@/components/effects/particle-field";
+import { Tilt } from "@/components/effects/tilt";
 import { Reveal } from "@/components/reveal";
 import { FacebookIcon, GithubIcon, InstagramIcon, LinkedinIcon } from "@/components/social-icons";
 import { siteConfig, typingWords } from "@/lib/site-data";
@@ -12,40 +15,44 @@ export function Hero() {
   const role = useTypewriter(typingWords);
 
   return (
-    <section id="home" className="relative flex min-h-svh items-center overflow-clip pt-17">
+    <section id="home" className="relative flex min-h-svh items-center overflow-clip pb-10 pt-24 md:pb-0 md:pt-17">
       <div
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
           background:
-            "radial-gradient(48rem 28rem at 85% 12%, rgba(37,99,235,0.16), transparent 60%), radial-gradient(40rem 26rem at 8% 85%, rgba(124,58,237,0.14), transparent 60%)",
+            "radial-gradient(48rem 28rem at 85% 12%, rgba(13,148,136,0.16), transparent 60%), radial-gradient(40rem 26rem at 8% 85%, rgba(79,70,229,0.14), transparent 60%)",
         }}
       />
 
+      <div aria-hidden="true" className="bg-grid pointer-events-none absolute inset-0 -z-10" />
+
+      <ParticleField className="pointer-events-none absolute inset-0 -z-10 h-full w-full" />
+
       <div className="mx-auto grid w-full max-w-6xl items-center gap-14 px-5 md:grid-cols-[1.1fr_0.9fr]">
-        <Reveal direction="left">
-          <p className="mb-5 inline-flex items-center gap-2 text-sm font-medium text-slate-500 dark:text-slate-400">
+        <div>
+          <p className="rise mb-5 inline-flex items-center gap-2 text-sm font-medium text-slate-500 dark:text-slate-400">
             <span className="h-2 w-2 animate-pulse-ring rounded-full bg-success" />
             Available for opportunities
           </p>
 
-          <h1 className="mb-5 text-4xl font-semibold leading-tight sm:text-5xl md:text-6xl">
-            Hi, I&apos;m <span className="text-gradient">{siteConfig.name}</span>
+          <h1 className="rise mb-5 text-4xl font-semibold leading-tight [--d:100ms] sm:text-5xl md:text-6xl">
+            Hi, I&apos;m <span className="text-shimmer">{siteConfig.name}</span>
           </h1>
 
-          <p className="mb-5 min-h-[1.4em] text-xl font-medium text-slate-500 dark:text-slate-400 md:text-2xl">
+          <p className="rise mb-5 min-h-[1.4em] text-xl font-medium text-slate-500 [--d:200ms] dark:text-slate-400 md:text-2xl">
             <span>{role}</span>
             <span className="ml-0.5 inline-block w-0.5 animate-blink bg-primary align-middle" style={{ height: "1.1em" }} />
           </p>
 
-          <p className="mb-6 max-w-[46ch] text-slate-500 dark:text-slate-400">
+          <p className="rise mb-6 max-w-[46ch] text-slate-500 [--d:300ms] dark:text-slate-400">
             I build scalable, high-performance web applications with React.js, Next.js, Redux and Tailwind CSS —
             delivering enterprise-grade SaaS platforms and admin dashboards with clean, component-driven code.
           </p>
 
-          <div className="mb-7 flex flex-wrap gap-4">
+          <div className="rise mb-7 flex flex-wrap gap-4 [--d:400ms]">
             <Link
               href="/projects"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-brand px-7 py-3.5 text-sm font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:shadow-[0_0_0_1px_rgba(37,99,235,0.15),0_12px_32px_rgba(37,99,235,0.18)]"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-brand px-7 py-3.5 text-sm font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:shadow-[0_0_0_1px_rgba(13,148,136,0.15),0_12px_32px_rgba(13,148,136,0.18)]"
             >
               View My Work
             </Link>
@@ -57,27 +64,39 @@ export function Hero() {
             </Link>
           </div>
 
-          <div className="flex gap-3">
+          <div className="rise flex gap-3 [--d:500ms]">
             <SocialIcon href={siteConfig.social.linkedin} label="LinkedIn"><LinkedinIcon className="h-[1.15rem] w-[1.15rem]" aria-hidden="true" /></SocialIcon>
             <SocialIcon href={siteConfig.social.github} label="GitHub"><GithubIcon className="h-[1.15rem] w-[1.15rem]" aria-hidden="true" /></SocialIcon>
             <SocialIcon href={siteConfig.social.instagram} label="Instagram"><InstagramIcon className="h-[1.15rem] w-[1.15rem]" aria-hidden="true" /></SocialIcon>
             <SocialIcon href={siteConfig.social.facebook} label="Facebook"><FacebookIcon className="h-[1.15rem] w-[1.15rem]" aria-hidden="true" /></SocialIcon>
           </div>
-        </Reveal>
+        </div>
 
         <Reveal direction="right" className="relative justify-self-center">
-          <div className="relative aspect-square w-[min(340px,78vw)] overflow-hidden bg-gradient-brand shadow-2xl [animation:var(--animate-blob),var(--animate-float)]">
-            <Image
-              src="/assets/images/about/profile.jpg"
-              alt="Portrait of Vineet R J"
-              fill
-              priority
-              sizes="340px"
-              className="object-cover"
-              style={{ objectPosition: "center 42%" }}
-            />
+          <div aria-hidden="true" className="absolute -inset-8 -z-10 rounded-full bg-gradient-brand opacity-25 blur-3xl" />
+          <Tilt>
+          <div className="w-[min(360px,82vw)] animate-float overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900">
+            <div aria-hidden="true" className="flex items-center gap-2 border-b border-slate-200 px-4 py-3 dark:border-slate-700">
+              <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
+              <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
+              <span className="h-3 w-3 rounded-full bg-[#28c840]" />
+              <span className="ml-3 h-2 w-28 rounded-full bg-slate-200 dark:bg-slate-700" />
+            </div>
+            <div className="relative aspect-[4/5]">
+              <Image
+                src="/assets/images/about/profile.jpg"
+                alt="Portrait of Vineet R J"
+                fill
+                priority
+                sizes="360px"
+                className="object-cover"
+                style={{ objectPosition: "center 42%" }}
+              />
+            </div>
           </div>
-          <div className="absolute -bottom-3.5 -right-2.5 flex items-center gap-3 rounded-2xl border border-white/40 bg-white/65 px-4 py-3 shadow-md backdrop-blur-lg dark:border-white/10 dark:bg-slate-900/55">
+          </Tilt>
+          <CodeCard className="absolute -left-16 bottom-6 hidden animate-float [animation-delay:-2s] lg:block" />
+          <div className="absolute -bottom-3.5 -right-2.5 lg:bottom-auto lg:top-20 flex items-center gap-3 rounded-2xl border border-white/40 bg-white/65 px-4 py-3 shadow-md backdrop-blur-lg dark:border-white/10 dark:bg-slate-900/55">
             <CodeXml className="h-6 w-6 text-primary" aria-hidden="true" />
             <span className="text-xs font-semibold leading-tight">
               React &amp; Next.js
